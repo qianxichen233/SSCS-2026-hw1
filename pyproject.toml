@@ -1,7 +1,8 @@
 [project]
-name = "rekor-monitor"
+name = "qc815-rekor-monitor"
 version = "0.1.0"
-description = ""
+description = "A CLI for verifying Rekor inclusion and consistency proofs"
+license = "MIT"
 authors = [
     {name = "Qianxi Chen",email = "qc815@nyu.edu"}
 ]
@@ -12,8 +13,16 @@ dependencies = [
     "cryptography (>=50.0.2,<51.0.0)"
 ]
 
+[project.urls]
+Repository = "https://github.com/qianxichen233/SSCS-2026-hw1"
+
+[project.scripts]
+rekor-monitor = "rekor_monitor.main:main"
+
 [tool.poetry]
-package-mode = false
+package-mode = true
+packages = [{ include = "rekor_monitor" }]
+exclude = ["tests"]
 
 [tool.ruff]
 target-version = "py310"
@@ -35,7 +44,7 @@ exclude_dirs = [".venv"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--cov=main --cov=merkle_proof --cov=util --cov=scripts --cov-report=term-missing --cov-fail-under=75"
+addopts = "--cov=rekor_monitor --cov=scripts --cov-report=term-missing --cov-fail-under=75"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -49,5 +58,6 @@ dev = [
     "types-requests (>=2.33.0.20261006,<3.0.0.0)",
     "pytest (>=9.1.1,<10.0.0)",
     "pytest-cov (>=7.1.0,<8.0.0)",
-    "pre-commit (>=4.6.2,<4.7)"
+    "pre-commit (>=4.6.2,<4.7)",
+    "cyclonedx-bom (>=9.0.2,<10.0.0)"
 ]

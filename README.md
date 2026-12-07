@@ -22,21 +22,21 @@ poetry install
 Fetch a checkpoint and save it for a later consistency check:
 
 ```bash
-poetry run python main.py -c > checkpoint.json
+poetry run rekor-monitor -c > checkpoint.json
 ```
 
 Verify an artifact signature and its log inclusion. Replace `LOG_INDEX` with
 the artifact's Rekor log index:
 
 ```bash
-poetry run python main.py --inclusion LOG_INDEX --artifact artifact.md
+poetry run rekor-monitor --inclusion LOG_INDEX --artifact artifact.md
 ```
 
 After the log grows, check consistency with the saved checkpoint. Replace
 `TREE_ID`, `TREE_SIZE`, and `ROOT_HASH` with its `treeID`, `treeSize`, and `rootHash`:
 
 ```bash
-poetry run python main.py --consistency --tree-id TREE_ID --tree-size TREE_SIZE --root-hash ROOT_HASH
+poetry run rekor-monitor --consistency --tree-id TREE_ID --tree-size TREE_SIZE --root-hash ROOT_HASH
 ```
 
 Choose one command at a time. Use `--help` for options and `--debug` for debug output.
@@ -46,8 +46,8 @@ Choose one command at a time. Use `--help` for options and `--debug` for debug o
 ```bash
 poetry run ruff format --check .
 poetry run ruff check .
-poetry run mypy main.py merkle_proof.py util.py
-poetry run bandit -r . --exclude ./.venv
+poetry run mypy rekor_monitor
+poetry run bandit -c pyproject.toml -r .
 poetry run pytest
 ```
 

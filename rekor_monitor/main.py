@@ -4,13 +4,13 @@ import json
 
 import requests
 
-from merkle_proof import (
+from .merkle_proof import (
     DefaultHasher,
     compute_leaf_hash,
     verify_consistency,
     verify_inclusion,
 )
-from util import extract_public_key, verify_artifact_signature
+from .util import extract_public_key, verify_artifact_signature
 
 
 def get_maybe_raise(url, params=None):
