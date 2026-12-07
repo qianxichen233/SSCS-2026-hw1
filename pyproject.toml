@@ -1,7 +1,8 @@
 [project]
-name = "rekor-monitor"
+name = "qc815-rekor-monitor"
 version = "0.1.0"
-description = ""
+description = "A CLI for verifying Rekor inclusion and consistency proofs"
+license = "MIT"
 authors = [
     {name = "Qianxi Chen",email = "qc815@nyu.edu"}
 ]
@@ -12,8 +13,16 @@ dependencies = [
     "cryptography (>=50.0.2,<51.0.0)"
 ]
 
+[project.urls]
+Repository = "https://github.com/qianxichen233/SSCS-2026-hw1"
+
+[project.scripts]
+rekor-monitor = "rekor_monitor.main:main"
+
 [tool.poetry]
-package-mode = false
+package-mode = true
+packages = [{ include = "rekor_monitor" }]
+exclude = ["tests"]
 
 [tool.ruff]
 target-version = "py310"
