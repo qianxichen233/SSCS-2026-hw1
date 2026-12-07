@@ -3,14 +3,14 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 
-from main import main
+from rekor_monitor.main import main
 
 
 class CliTests(unittest.TestCase):
     def setUp(self):
         self.commands = {}
         for name in ("inclusion", "consistency", "get_latest_checkpoint"):
-            patcher = patch("main." + name)
+            patcher = patch("rekor_monitor.main." + name)
             self.commands[name] = patcher.start()
             self.addCleanup(patcher.stop)
         self.commands["get_latest_checkpoint"].return_value = {"treeSize": 2}

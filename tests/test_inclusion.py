@@ -14,8 +14,8 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 
-from main import inclusion
-from merkle_proof import RootMismatchError, compute_leaf_hash
+from rekor_monitor.main import inclusion
+from rekor_monitor.merkle_proof import RootMismatchError, compute_leaf_hash
 
 
 class InclusionTests(unittest.TestCase):
@@ -66,7 +66,10 @@ class InclusionTests(unittest.TestCase):
 
     def run_inclusion(self):
         # Replace only the network; exercise certificate, signature, and proof checks.
-        with patch("main.requests.get") as get, redirect_stdout(self.output):
+        with (
+            patch("rekor_monitor.main.requests.get") as get,
+            redirect_stdout(self.output),
+        ):
             get.return_value.json.return_value = {"test-entry": self.entry}
             inclusion(0, self.artifact)
         return get

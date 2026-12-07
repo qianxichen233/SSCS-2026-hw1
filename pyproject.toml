@@ -35,7 +35,7 @@ exclude_dirs = [".venv"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--cov=main --cov=merkle_proof --cov=util --cov=scripts --cov-report=term-missing --cov-fail-under=75"
+addopts = "--cov=rekor_monitor --cov=scripts --cov-report=term-missing --cov-fail-under=75"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

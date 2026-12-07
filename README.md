@@ -47,7 +47,7 @@ Choose one command at a time. Use `--help` for options and `--debug` for debug o
 poetry run ruff format --check .
 poetry run ruff check .
 poetry run mypy main.py merkle_proof.py util.py
-poetry run bandit -r . --exclude ./.venv
+poetry run bandit -c pyproject.toml -r .
 poetry run pytest
 ```
 

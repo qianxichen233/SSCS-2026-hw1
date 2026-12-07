@@ -4,8 +4,8 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import Mock, patch
 
-from main import consistency
-from merkle_proof import RootMismatchError
+from rekor_monitor.main import consistency
+from rekor_monitor.merkle_proof import RootMismatchError
 
 
 class ConsistencyTests(unittest.TestCase):
@@ -27,7 +27,8 @@ class ConsistencyTests(unittest.TestCase):
         # Mock only HTTP responses; run the real consistency verifier.
         with (
             patch(
-                "main.requests.get", side_effect=[checkpoint_response, proof_response]
+                "rekor_monitor.main.requests.get",
+                side_effect=[checkpoint_response, proof_response],
             ),
             redirect_stdout(self.output),
         ):
