@@ -1,5 +1,9 @@
 # Rekor Monitor
 
+[![CI](https://github.com/qianxichen233/SSCS-2026-hw1/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/qianxichen233/SSCS-2026-hw1/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/qianxichen233/SSCS-2026-hw1/badge)](https://scorecard.dev/viewer/?uri=github.com/qianxichen233/SSCS-2026-hw1)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18188/badge)](https://www.bestpractices.dev/projects/18188)
+
 A Python CLI for NYU CS-GY 9223 Software Supply Chain Security. It fetches
 Rekor checkpoints, verifies artifact signatures and inclusion proofs, and checks
 consistency between checkpoints.
